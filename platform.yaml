@@ -126,6 +126,14 @@ spec:
           ports:
             - containerPort: 8080
           env:
+            - name: KC_DB
+              value: "postgres"
+            - name: KC_DB_URL
+              value: "jdbc:postgresql://16.179.65.79:5432/keycloak"
+            - name: KC_DB_USERNAME
+              value: "postgres"
+            - name: KC_DB_PASSWORD
+              value: "pX9_mQ2!vK7_zL4#wA8*bN1%eR5@tY3x"
             - name: KEYCLOAK_ADMIN
               value: "admin"
             - name: KEYCLOAK_ADMIN_PASSWORD
@@ -134,6 +142,8 @@ spec:
               value: "true"
             - name: KC_HOSTNAME_STRICT
               value: "false"
+            - name: KC_HOSTNAME
+              value: "keycloak.priyash.online"
             - name: KC_PROXY_HEADERS
               value: "xforwarded"
             - name: JAVA_OPTS_APPEND
