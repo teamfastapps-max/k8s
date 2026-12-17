@@ -25,6 +25,9 @@ spec:
           image: 111867605892.dkr.ecr.ap-southeast-2.amazonaws.com/erp/erp-api-gateway:staging
           ports:
             - containerPort: 8080
+          env:
+            - name: SPRING_CLOUD_VAULT_KV_DEFAULT_CONTEXT
+              value: "staging/erp-api-gateway/app"
           envFrom:
             - configMapRef:
                 name: erp-common-config
@@ -37,17 +40,21 @@ spec:
             limits:
               memory: "512Mi"
               cpu: "500m"
+          startupProbe:
+            httpGet:
+              path: /actuator/health/liveness
+              port: 8080
+            periodSeconds: 10
+            failureThreshold: 30
           readinessProbe:
             httpGet:
               path: /actuator/health/readiness
               port: 8080
-            initialDelaySeconds: 30
             periodSeconds: 10
           livenessProbe:
             httpGet:
               path: /actuator/health/liveness
               port: 8080
-            initialDelaySeconds: 45
             periodSeconds: 15
 ---
 apiVersion: v1
@@ -90,6 +97,9 @@ spec:
           image: 111867605892.dkr.ecr.ap-southeast-2.amazonaws.com/erp/erp-user-service:staging
           ports:
             - containerPort: 8081
+          env:
+            - name: SPRING_CLOUD_VAULT_KV_DEFAULT_CONTEXT
+              value: "staging/erp-user-service/app"
           envFrom:
             - configMapRef:
                 name: erp-common-config
@@ -159,6 +169,9 @@ spec:
           image: 111867605892.dkr.ecr.ap-southeast-2.amazonaws.com/erp/erp-tenant-service:staging
           ports:
             - containerPort: 8082
+          env:
+            - name: SPRING_CLOUD_VAULT_KV_DEFAULT_CONTEXT
+              value: "staging/erp-tenant-service/app"
           envFrom:
             - configMapRef:
                 name: erp-common-config
@@ -171,17 +184,21 @@ spec:
             limits:
               memory: "512Mi"
               cpu: "500m"
+          startupProbe:
+            httpGet:
+              path: /tenant/api/v1/actuator/health/liveness
+              port: 8082
+            periodSeconds: 10
+            failureThreshold: 30
           readinessProbe:
             httpGet:
-              path: /actuator/health/readiness
+              path: /tenant/api/v1/actuator/health/readiness
               port: 8082
-            initialDelaySeconds: 30
             periodSeconds: 10
           livenessProbe:
             httpGet:
-              path: /actuator/health/liveness
+              path: /tenant/api/v1/actuator/health/liveness
               port: 8082
-            initialDelaySeconds: 45
             periodSeconds: 15
 ---
 apiVersion: v1
@@ -224,6 +241,9 @@ spec:
           image: 111867605892.dkr.ecr.ap-southeast-2.amazonaws.com/erp/erp-employee-service:staging
           ports:
             - containerPort: 8083
+          env:
+            - name: SPRING_CLOUD_VAULT_KV_DEFAULT_CONTEXT
+              value: "staging/erp-employee-service/app"
           envFrom:
             - configMapRef:
                 name: erp-common-config
@@ -236,17 +256,21 @@ spec:
             limits:
               memory: "512Mi"
               cpu: "500m"
+          startupProbe:
+            httpGet:
+              path: /employee/api/v1/actuator/health/liveness
+              port: 8083
+            periodSeconds: 10
+            failureThreshold: 30
           readinessProbe:
             httpGet:
-              path: /actuator/health/readiness
+              path: /employee/api/v1/actuator/health/readiness
               port: 8083
-            initialDelaySeconds: 30
             periodSeconds: 10
           livenessProbe:
             httpGet:
-              path: /actuator/health/liveness
+              path: /employee/api/v1/actuator/health/liveness
               port: 8083
-            initialDelaySeconds: 45
             periodSeconds: 15
 ---
 apiVersion: v1
@@ -289,6 +313,9 @@ spec:
           image: 111867605892.dkr.ecr.ap-southeast-2.amazonaws.com/erp/erp-recruitment-service:staging
           ports:
             - containerPort: 8084
+          env:
+            - name: SPRING_CLOUD_VAULT_KV_DEFAULT_CONTEXT
+              value: "staging/erp-recruitment-service/app"
           envFrom:
             - configMapRef:
                 name: erp-common-config
@@ -301,17 +328,21 @@ spec:
             limits:
               memory: "512Mi"
               cpu: "500m"
+          startupProbe:
+            httpGet:
+              path: /recruitment/api/v1/actuator/health/liveness
+              port: 8084
+            periodSeconds: 10
+            failureThreshold: 30
           readinessProbe:
             httpGet:
-              path: /actuator/health/readiness
+              path: /recruitment/api/v1/actuator/health/readiness
               port: 8084
-            initialDelaySeconds: 30
             periodSeconds: 10
           livenessProbe:
             httpGet:
-              path: /actuator/health/liveness
+              path: /recruitment/api/v1/actuator/health/liveness
               port: 8084
-            initialDelaySeconds: 45
             periodSeconds: 15
 ---
 apiVersion: v1
@@ -354,6 +385,9 @@ spec:
           image: 111867605892.dkr.ecr.ap-southeast-2.amazonaws.com/erp/erp-payment-service:staging
           ports:
             - containerPort: 8085
+          env:
+            - name: SPRING_CLOUD_VAULT_KV_DEFAULT_CONTEXT
+              value: "staging/erp-payment-service/app"
           envFrom:
             - configMapRef:
                 name: erp-common-config
@@ -366,17 +400,21 @@ spec:
             limits:
               memory: "512Mi"
               cpu: "500m"
+          startupProbe:
+            httpGet:
+              path: /payment/api/v1/actuator/health/liveness
+              port: 8085
+            periodSeconds: 10
+            failureThreshold: 30
           readinessProbe:
             httpGet:
-              path: /actuator/health/readiness
+              path: /payment/api/v1/actuator/health/readiness
               port: 8085
-            initialDelaySeconds: 30
             periodSeconds: 10
           livenessProbe:
             httpGet:
-              path: /actuator/health/liveness
+              path: /payment/api/v1/actuator/health/liveness
               port: 8085
-            initialDelaySeconds: 45
             periodSeconds: 15
 ---
 apiVersion: v1
@@ -419,6 +457,9 @@ spec:
           image: 111867605892.dkr.ecr.ap-southeast-2.amazonaws.com/erp/erp-attendance-service:staging
           ports:
             - containerPort: 8086
+          env:
+            - name: SPRING_CLOUD_VAULT_KV_DEFAULT_CONTEXT
+              value: "staging/erp-attendance-service/app"
           envFrom:
             - configMapRef:
                 name: erp-common-config
@@ -431,17 +472,21 @@ spec:
             limits:
               memory: "512Mi"
               cpu: "500m"
+          startupProbe:
+            httpGet:
+              path: /attendance/api/v1/actuator/health/liveness
+              port: 8086
+            periodSeconds: 10
+            failureThreshold: 30
           readinessProbe:
             httpGet:
-              path: /actuator/health/readiness
+              path: /attendance/api/v1/actuator/health/readiness
               port: 8086
-            initialDelaySeconds: 30
             periodSeconds: 10
           livenessProbe:
             httpGet:
-              path: /actuator/health/liveness
+              path: /attendance/api/v1/actuator/health/liveness
               port: 8086
-            initialDelaySeconds: 45
             periodSeconds: 15
 ---
 apiVersion: v1
@@ -484,6 +529,9 @@ spec:
           image: 111867605892.dkr.ecr.ap-southeast-2.amazonaws.com/erp/erp-leave-service:staging
           ports:
             - containerPort: 8087
+          env:
+            - name: SPRING_CLOUD_VAULT_KV_DEFAULT_CONTEXT
+              value: "staging/erp-leave-service/app"
           envFrom:
             - configMapRef:
                 name: erp-common-config
@@ -496,17 +544,21 @@ spec:
             limits:
               memory: "512Mi"
               cpu: "500m"
+          startupProbe:
+            httpGet:
+              path: /leave/api/v1/actuator/health/liveness
+              port: 8087
+            periodSeconds: 10
+            failureThreshold: 30
           readinessProbe:
             httpGet:
-              path: /actuator/health/readiness
+              path: /leave/api/v1/actuator/health/readiness
               port: 8087
-            initialDelaySeconds: 30
             periodSeconds: 10
           livenessProbe:
             httpGet:
-              path: /actuator/health/liveness
+              path: /leave/api/v1/actuator/health/liveness
               port: 8087
-            initialDelaySeconds: 45
             periodSeconds: 15
 ---
 apiVersion: v1
@@ -549,6 +601,9 @@ spec:
           image: 111867605892.dkr.ecr.ap-southeast-2.amazonaws.com/erp/erp-payroll-service:staging
           ports:
             - containerPort: 8088
+          env:
+            - name: SPRING_CLOUD_VAULT_KV_DEFAULT_CONTEXT
+              value: "staging/erp-payroll-service/app"
           envFrom:
             - configMapRef:
                 name: erp-common-config
@@ -561,17 +616,21 @@ spec:
             limits:
               memory: "512Mi"
               cpu: "500m"
+          startupProbe:
+            httpGet:
+              path: /payroll/api/v1/actuator/health/liveness
+              port: 8088
+            periodSeconds: 10
+            failureThreshold: 30
           readinessProbe:
             httpGet:
-              path: /actuator/health/readiness
+              path: /payroll/api/v1/actuator/health/readiness
               port: 8088
-            initialDelaySeconds: 30
             periodSeconds: 10
           livenessProbe:
             httpGet:
-              path: /actuator/health/liveness
+              path: /payroll/api/v1/actuator/health/liveness
               port: 8088
-            initialDelaySeconds: 45
             periodSeconds: 15
 ---
 apiVersion: v1
@@ -614,6 +673,9 @@ spec:
           image: 111867605892.dkr.ecr.ap-southeast-2.amazonaws.com/erp/erp-crm-service:staging
           ports:
             - containerPort: 8089
+          env:
+            - name: SPRING_CLOUD_VAULT_KV_DEFAULT_CONTEXT
+              value: "staging/erp-crm-service/app"
           envFrom:
             - configMapRef:
                 name: erp-common-config
@@ -626,17 +688,21 @@ spec:
             limits:
               memory: "512Mi"
               cpu: "500m"
+          startupProbe:
+            httpGet:
+              path: /crm/api/v1/actuator/health/liveness
+              port: 8089
+            periodSeconds: 10
+            failureThreshold: 30
           readinessProbe:
             httpGet:
-              path: /actuator/health/readiness
+              path: /crm/api/v1/actuator/health/readiness
               port: 8089
-            initialDelaySeconds: 30
             periodSeconds: 10
           livenessProbe:
             httpGet:
-              path: /actuator/health/liveness
+              path: /crm/api/v1/actuator/health/liveness
               port: 8089
-            initialDelaySeconds: 45
             periodSeconds: 15
 ---
 apiVersion: v1
