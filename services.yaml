@@ -745,6 +745,9 @@ spec:
           image: 111867605892.dkr.ecr.ap-southeast-2.amazonaws.com/erp/erp-platform-service:staging
           ports:
             - containerPort: 8025
+          env:
+            - name: ENV
+              value: "staging"
           envFrom:
             - configMapRef:
                 name: erp-common-config
