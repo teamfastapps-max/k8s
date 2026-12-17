@@ -3,12 +3,10 @@ kind: Ingress
 metadata:
   name: erp-ingress
   namespace: erp
-  annotations:
-    nginx.ingress.kubernetes.io/proxy-body-size: "50m"
 spec:
   ingressClassName: traefik
   rules:
-    - host: apps.yourdomain.com
+    - host: api.priyash.online
       http:
         paths:
           - path: /
@@ -16,5 +14,15 @@ spec:
             backend:
               service:
                 name: erp-api-gateway
+                port:
+                  number: 8080
+    - host: keycloak.priyash.online
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: keycloak
                 port:
                   number: 8080
