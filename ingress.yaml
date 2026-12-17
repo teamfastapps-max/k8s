@@ -3,8 +3,15 @@ kind: Ingress
 metadata:
   name: erp-ingress
   namespace: erp
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-prod
 spec:
   ingressClassName: traefik
+  tls:
+    - hosts:
+        - api.priyash.online
+        - keycloak.priyash.online
+      secretName: erp-tls-secret
   rules:
     - host: api.priyash.online
       http:

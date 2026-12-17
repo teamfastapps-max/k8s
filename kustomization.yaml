@@ -7,4 +7,5 @@ resources:
   - secret.yaml
   - services.yaml
   - platform.yaml
+  - cert-issuer.yaml
   - ingress.yaml
