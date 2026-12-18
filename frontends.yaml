@@ -1,0 +1,289 @@
+﻿apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dopler-tenant-frontend
+  namespace: erp
+spec:
+  replicas: 1
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 0
+      maxUnavailable: 1
+  selector:
+    matchLabels:
+      app: dopler-tenant-frontend
+  template:
+    metadata:
+      labels:
+        app: dopler-tenant-frontend
+    spec:
+      imagePullSecrets:
+        - name: ecr-secret
+      containers:
+        - name: dopler-tenant-frontend
+          image: 111867605892.dkr.ecr.ap-southeast-2.amazonaws.com/erp/dopler-tenant-frontend:staging
+          ports:
+            - containerPort: 80
+          resources:
+            requests:
+              memory: "64Mi"
+              cpu: "50m"
+            limits:
+              memory: "128Mi"
+              cpu: "200m"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: dopler-tenant-frontend
+  namespace: erp
+spec:
+  type: ClusterIP
+  selector:
+    app: dopler-tenant-frontend
+  ports:
+    - port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: doppler-frontend
+  namespace: erp
+spec:
+  replicas: 1
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 0
+      maxUnavailable: 1
+  selector:
+    matchLabels:
+      app: doppler-frontend
+  template:
+    metadata:
+      labels:
+        app: doppler-frontend
+    spec:
+      imagePullSecrets:
+        - name: ecr-secret
+      containers:
+        - name: doppler-frontend
+          image: 111867605892.dkr.ecr.ap-southeast-2.amazonaws.com/erp/doppler-frontend:staging
+          ports:
+            - containerPort: 80
+          resources:
+            requests:
+              memory: "64Mi"
+              cpu: "50m"
+            limits:
+              memory: "128Mi"
+              cpu: "200m"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: doppler-frontend
+  namespace: erp
+spec:
+  type: ClusterIP
+  selector:
+    app: doppler-frontend
+  ports:
+    - port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dopler-tenant-recruiment
+  namespace: erp
+spec:
+  replicas: 1
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 0
+      maxUnavailable: 1
+  selector:
+    matchLabels:
+      app: dopler-tenant-recruiment
+  template:
+    metadata:
+      labels:
+        app: dopler-tenant-recruiment
+    spec:
+      imagePullSecrets:
+        - name: ecr-secret
+      containers:
+        - name: dopler-tenant-recruiment
+          image: 111867605892.dkr.ecr.ap-southeast-2.amazonaws.com/erp/dopler-tenant-recruiment:staging
+          ports:
+            - containerPort: 80
+          resources:
+            requests:
+              memory: "64Mi"
+              cpu: "50m"
+            limits:
+              memory: "128Mi"
+              cpu: "200m"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: dopler-tenant-recruiment
+  namespace: erp
+spec:
+  type: ClusterIP
+  selector:
+    app: dopler-tenant-recruiment
+  ports:
+    - port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: employee-portal-frontend
+  namespace: erp
+spec:
+  replicas: 1
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 0
+      maxUnavailable: 1
+  selector:
+    matchLabels:
+      app: employee-portal-frontend
+  template:
+    metadata:
+      labels:
+        app: employee-portal-frontend
+    spec:
+      imagePullSecrets:
+        - name: ecr-secret
+      containers:
+        - name: employee-portal-frontend
+          image: 111867605892.dkr.ecr.ap-southeast-2.amazonaws.com/erp/employee-portal-frontend:staging
+          ports:
+            - containerPort: 80
+          resources:
+            requests:
+              memory: "64Mi"
+              cpu: "50m"
+            limits:
+              memory: "128Mi"
+              cpu: "200m"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: employee-portal-frontend
+  namespace: erp
+spec:
+  type: ClusterIP
+  selector:
+    app: employee-portal-frontend
+  ports:
+    - port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hrms-frontend
+  namespace: erp
+spec:
+  replicas: 1
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 0
+      maxUnavailable: 1
+  selector:
+    matchLabels:
+      app: hrms-frontend
+  template:
+    metadata:
+      labels:
+        app: hrms-frontend
+    spec:
+      imagePullSecrets:
+        - name: ecr-secret
+      containers:
+        - name: hrms-frontend
+          image: 111867605892.dkr.ecr.ap-southeast-2.amazonaws.com/erp/hrms-frontend:staging
+          ports:
+            - containerPort: 80
+          resources:
+            requests:
+              memory: "64Mi"
+              cpu: "50m"
+            limits:
+              memory: "128Mi"
+              cpu: "200m"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: hrms-frontend
+  namespace: erp
+spec:
+  type: ClusterIP
+  selector:
+    app: hrms-frontend
+  ports:
+    - port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dopler-tenant-crm
+  namespace: erp
+spec:
+  replicas: 1
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 0
+      maxUnavailable: 1
+  selector:
+    matchLabels:
+      app: dopler-tenant-crm
+  template:
+    metadata:
+      labels:
+        app: dopler-tenant-crm
+    spec:
+      imagePullSecrets:
+        - name: ecr-secret
+      containers:
+        - name: dopler-tenant-crm
+          image: 111867605892.dkr.ecr.ap-southeast-2.amazonaws.com/erp/dopler-tenant-crm:staging
+          ports:
+            - containerPort: 80
+          resources:
+            requests:
+              memory: "64Mi"
+              cpu: "50m"
+            limits:
+              memory: "128Mi"
+              cpu: "200m"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: dopler-tenant-crm
+  namespace: erp
+spec:
+  type: ClusterIP
+  selector:
+    app: dopler-tenant-crm
+  ports:
+    - port: 80
+      targetPort: 80
+---
+

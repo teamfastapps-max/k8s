@@ -6,6 +6,7 @@ resources:
   - configmap.yaml
   - secret.yaml
   - services.yaml
+  - frontends.yaml
   - platform.yaml
   - cert-issuer.yaml
   - ingress.yaml

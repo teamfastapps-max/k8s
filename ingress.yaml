@@ -11,6 +11,12 @@ spec:
     - hosts:
         - api.priyash.online
         - keycloak.priyash.online
+        - tenant.priyash.online
+        - app.priyash.online
+        - recruitment.priyash.online
+        - employee.priyash.online
+        - hrms.priyash.online
+        - crm.priyash.online
       secretName: erp-tls-secret
   rules:
     - host: api.priyash.online
@@ -33,3 +39,63 @@ spec:
                 name: keycloak
                 port:
                   number: 8080
+    - host: tenant.priyash.online
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: dopler-tenant-frontend
+                port:
+                  number: 80
+    - host: app.priyash.online
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: doppler-frontend
+                port:
+                  number: 80
+    - host: recruitment.priyash.online
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: dopler-tenant-recruiment
+                port:
+                  number: 80
+    - host: employee.priyash.online
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: employee-portal-frontend
+                port:
+                  number: 80
+    - host: hrms.priyash.online
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: hrms-frontend
+                port:
+                  number: 80
+    - host: crm.priyash.online
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: dopler-tenant-crm
+                port:
+                  number: 80
