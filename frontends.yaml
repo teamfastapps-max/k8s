@@ -44,7 +44,7 @@ spec:
     app: dopler-tenant-frontend
   ports:
     - port: 3000
-      targetport: 3000
+      targetPort: 3000
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -92,7 +92,7 @@ spec:
     app: doppler-frontend
   ports:
     - port: 3000
-      targetport: 3000
+      targetPort: 3000
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -140,7 +140,7 @@ spec:
     app: dopler-tenant-recruiment
   ports:
     - port: 3000
-      targetport: 3000
+      targetPort: 3000
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -188,7 +188,7 @@ spec:
     app: employee-portal-frontend
   ports:
     - port: 3000
-      targetport: 3000
+      targetPort: 3000
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -236,7 +236,7 @@ spec:
     app: hrms-frontend
   ports:
     - port: 3000
-      targetport: 3000
+      targetPort: 3000
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -284,7 +284,8 @@ spec:
     app: dopler-tenant-crm
   ports:
     - port: 3000
-      targetport: 3000
+      targetPort: 3000
 ---
+
 
 
