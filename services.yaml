@@ -316,6 +316,8 @@ spec:
           env:
             - name: SPRING_CLOUD_VAULT_KV_DEFAULT_CONTEXT
               value: "staging/erp-recruitment-service/app"
+            - name: PLATFORM_SERVICE_URL
+              value: "http://erp-platform-service:8025"
           envFrom:
             - configMapRef:
                 name: erp-common-config
@@ -673,9 +675,59 @@ spec:
           image: 111867605892.dkr.ecr.ap-southeast-2.amazonaws.com/erp/erp-crm-service:staging
           ports:
             - containerPort: 8089
+            - containerPort: 8000
           env:
             - name: SPRING_CLOUD_VAULT_KV_DEFAULT_CONTEXT
               value: "staging/erp-crm-service/app"
+            - name: KAFKA_BOOTSTRAP_SERVERS
+              value: "kafka:9092"
+            - name: CRM_S3_BUCKET
+              value: "crm-attachments"
+            - name: AWS_REGION
+              value: "ap-northeast-1"
+            - name: AWS_S3_ENDPOINT
+              value: "https://pplolzcegjgedxdnxrwv.storage.supabase.co/storage/v1/s3"
+            - name: AWS_ACCESS_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: erp-common-secrets
+                  key: CRM_AWS_ACCESS_KEY
+            - name: AWS_SECRET_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: erp-common-secrets
+                  key: CRM_AWS_SECRET_KEY
+            - name: USER_SERVICE_URL
+              value: "http://erp-api-gateway:8080"
+            - name: EMPLOYEE_SERVICE_URL
+              value: "http://erp-api-gateway:8080"
+            - name: FRONTEND_URL
+              value: "https://crm.priyash.online"
+            - name: PLIVO_PUBLIC_BASE_URL
+              value: "https://api.priyash.online"
+            - name: PLIVO_RECORD_CALLS
+              value: "true"
+            - name: PLIVO_WEBHOOK_VALIDATION_ENABLED
+              value: "false"
+            - name: WHATSAPP_TOKEN_ENCRYPTION_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: erp-common-secrets
+                  key: WHATSAPP_TOKEN_ENCRYPTION_KEY
+            - name: WHATSAPP_PUBLIC_BASE_URL
+              value: "https://api.priyash.online"
+            - name: WHATSAPP_WEBHOOK_VALIDATION_ENABLED
+              value: "true"
+            - name: MSG91_WHATSAPP_BASE_URL
+              value: "https://control.msg91.com/api/v5/whatsapp"
+            - name: JOBRUNR_SERVER_ENABLED
+              value: "true"
+            - name: JOBRUNR_WORKER_COUNT
+              value: "2"
+            - name: JOBRUNR_DASHBOARD_ENABLED
+              value: "true"
+            - name: JOBRUNR_DASHBOARD_PORT
+              value: "8000"
           envFrom:
             - configMapRef:
                 name: erp-common-config
@@ -715,8 +767,12 @@ spec:
   selector:
     app: erp-crm-service
   ports:
-    - port: 8089
+    - name: http
+      port: 8089
       targetPort: 8089
+    - name: jobrunr
+      port: 8000
+      targetPort: 8000
 ---
 apiVersion: apps/v1
 kind: Deployment
