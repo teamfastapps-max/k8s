@@ -17,6 +17,7 @@ spec:
         - employee.priyash.online
         - hrms.priyash.online
         - crm.priyash.online
+        - ims.priyash.online
       secretName: erp-tls-secret
   rules:
     - host: api.priyash.online
@@ -99,4 +100,14 @@ spec:
                 name: dopler-tenant-crm
                 port:
                   number: 3000
+    - host: ims.priyash.online
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: erp-ims
+                port:
+                  number: 8080
 
