@@ -29,7 +29,7 @@ spec:
             - name: ASPNETCORE_ENVIRONMENT
               value: "Staging"
             - name: ConnectionStrings__DefaultConnection
-              value: "Data Source=16.179.65.79,1433;Initial Catalog=IMS;Persist Security Info=True;User ID=sa;Password=mS9_mQ2!vK7_zL4#wA8*bN1%eR5@tY3x;Pooling=False;MultipleActiveResultSets=False;Encrypt=False;TrustServerCertificate=True;Command Timeout=0"
+              value: "Data Source=16.179.65.79,1433;Initial Catalog=IMS;Persist Security Info=True;User ID=sa;Password=mS9_mQ2!vK7_zL4#wA8*bN1%eR5@tY3x;Pooling=False;MultipleActiveResultSets=False;Encrypt=False;TrustServerCertificate=True"
           resources:
             requests:
               memory: "256Mi"
