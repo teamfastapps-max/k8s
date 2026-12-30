@@ -7,6 +7,7 @@ data:
   VAULT_URL: "http://13.201.41.56:8200"
   VAULT_ENABLED: "true"
   APP_KEYCLOAK_SERVER_URL: "http://keycloak:8080"
+  JWT_JWKS_URI: "http://keycloak:8080/realms/erp-realm/protocol/openid-connect/certs"
   SPRING_KAFKA_BOOTSTRAP_SERVERS: "kafka:9092"
   SPRING_DATA_REDIS_HOST: "redis"
   SPRING_DATA_REDIS_PORT: "6379"
