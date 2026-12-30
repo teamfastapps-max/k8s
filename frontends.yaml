@@ -22,7 +22,7 @@ spec:
         - name: ecr-secret
       containers:
         - name: dopler-tenant-frontend
-          image: 111867605892.dkr.ecr.ap-southeast-2.amazonaws.com/erp/dopler-tenant-frontend:staging
+          image: 462422930003.dkr.ecr.ap-south-1.amazonaws.com/erp/dopler-tenant-frontend:prod
           ports:
             - containerPort: 3000
           resources:
@@ -70,7 +70,7 @@ spec:
         - name: ecr-secret
       containers:
         - name: doppler-frontend
-          image: 111867605892.dkr.ecr.ap-southeast-2.amazonaws.com/erp/doppler-frontend:staging
+          image: 462422930003.dkr.ecr.ap-south-1.amazonaws.com/erp/doppler-frontend:prod
           ports:
             - containerPort: 3000
           resources:
@@ -118,7 +118,7 @@ spec:
         - name: ecr-secret
       containers:
         - name: dopler-tenant-recruiment
-          image: 111867605892.dkr.ecr.ap-southeast-2.amazonaws.com/erp/dopler-tenant-recruiment:staging
+          image: 462422930003.dkr.ecr.ap-south-1.amazonaws.com/erp/dopler-tenant-recruiment:prod
           ports:
             - containerPort: 3000
           resources:
@@ -166,7 +166,7 @@ spec:
         - name: ecr-secret
       containers:
         - name: employee-portal-frontend
-          image: 111867605892.dkr.ecr.ap-southeast-2.amazonaws.com/erp/employee-portal-frontend:staging
+          image: 462422930003.dkr.ecr.ap-south-1.amazonaws.com/erp/employee-portal-frontend:prod
           ports:
             - containerPort: 3000
           resources:
@@ -214,7 +214,7 @@ spec:
         - name: ecr-secret
       containers:
         - name: hrms-frontend
-          image: 111867605892.dkr.ecr.ap-southeast-2.amazonaws.com/erp/hrms-frontend:staging
+          image: 462422930003.dkr.ecr.ap-south-1.amazonaws.com/erp/hrms-frontend:prod
           ports:
             - containerPort: 3000
           resources:
@@ -262,7 +262,7 @@ spec:
         - name: ecr-secret
       containers:
         - name: dopler-tenant-crm
-          image: 111867605892.dkr.ecr.ap-southeast-2.amazonaws.com/erp/dopler-tenant-crm:staging
+          image: 462422930003.dkr.ecr.ap-south-1.amazonaws.com/erp/dopler-tenant-crm:prod
           ports:
             - containerPort: 3000
           resources:
@@ -286,6 +286,7 @@ spec:
     - port: 3000
       targetPort: 3000
 ---
+
 
 
 

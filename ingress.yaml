@@ -9,18 +9,18 @@ spec:
   ingressClassName: traefik
   tls:
     - hosts:
-        - api.priyash.online
-        - keycloak.priyash.online
-        - tenant.priyash.online
-        - app.priyash.online
-        - recruitment.priyash.online
-        - employee.priyash.online
-        - hrms.priyash.online
-        - crm.priyash.online
-        - ims.priyash.online
+        - api.corpxcloud.com
+        - keycloak.corpxcloud.com
+        - tenant.corpxcloud.com
+        - app.corpxcloud.com
+        - recruitment.corpxcloud.com
+        - employee.corpxcloud.com
+        - hrms.corpxcloud.com
+        - crm.corpxcloud.com
+        - ims.corpxcloud.com
       secretName: erp-tls-secret
   rules:
-    - host: api.priyash.online
+    - host: api.corpxcloud.com
       http:
         paths:
           - path: /
@@ -30,7 +30,7 @@ spec:
                 name: erp-api-gateway
                 port:
                   number: 8080
-    - host: keycloak.priyash.online
+    - host: keycloak.corpxcloud.com
       http:
         paths:
           - path: /
@@ -40,7 +40,7 @@ spec:
                 name: keycloak
                 port:
                   number: 8080
-    - host: tenant.priyash.online
+    - host: tenant.corpxcloud.com
       http:
         paths:
           - path: /
@@ -50,7 +50,7 @@ spec:
                 name: dopler-tenant-frontend
                 port:
                   number: 3000
-    - host: app.priyash.online
+    - host: app.corpxcloud.com
       http:
         paths:
           - path: /
@@ -60,7 +60,7 @@ spec:
                 name: doppler-frontend
                 port:
                   number: 3000
-    - host: recruitment.priyash.online
+    - host: recruitment.corpxcloud.com
       http:
         paths:
           - path: /
@@ -70,7 +70,7 @@ spec:
                 name: dopler-tenant-recruiment
                 port:
                   number: 3000
-    - host: employee.priyash.online
+    - host: employee.corpxcloud.com
       http:
         paths:
           - path: /
@@ -80,7 +80,7 @@ spec:
                 name: employee-portal-frontend
                 port:
                   number: 3000
-    - host: hrms.priyash.online
+    - host: hrms.corpxcloud.com
       http:
         paths:
           - path: /
@@ -90,7 +90,7 @@ spec:
                 name: hrms-frontend
                 port:
                   number: 3000
-    - host: crm.priyash.online
+    - host: crm.corpxcloud.com
       http:
         paths:
           - path: /
@@ -100,7 +100,7 @@ spec:
                 name: dopler-tenant-crm
                 port:
                   number: 3000
-    - host: ims.priyash.online
+    - host: ims.corpxcloud.com
       http:
         paths:
           - path: /
@@ -110,4 +110,5 @@ spec:
                 name: erp-ims
                 port:
                   number: 8080
+
 

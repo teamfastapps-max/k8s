@@ -22,12 +22,12 @@ spec:
         - name: ecr-secret
       containers:
         - name: erp-api-gateway
-          image: 111867605892.dkr.ecr.ap-southeast-2.amazonaws.com/erp/erp-api-gateway:staging
+          image: 462422930003.dkr.ecr.ap-south-1.amazonaws.com/erp/erp-api-gateway:prod
           ports:
             - containerPort: 8080
           env:
             - name: SPRING_CLOUD_VAULT_KV_DEFAULT_CONTEXT
-              value: "staging/erp-api-gateway/app"
+              value: "prod/erp-api-gateway/app"
           envFrom:
             - configMapRef:
                 name: erp-common-config
@@ -94,12 +94,12 @@ spec:
         - name: ecr-secret
       containers:
         - name: erp-user-service
-          image: 111867605892.dkr.ecr.ap-southeast-2.amazonaws.com/erp/erp-user-service:staging
+          image: 462422930003.dkr.ecr.ap-south-1.amazonaws.com/erp/erp-user-service:prod
           ports:
             - containerPort: 8081
           env:
             - name: SPRING_CLOUD_VAULT_KV_DEFAULT_CONTEXT
-              value: "staging/erp-user-service/app"
+              value: "prod/erp-user-service/app"
           envFrom:
             - configMapRef:
                 name: erp-common-config
@@ -166,12 +166,12 @@ spec:
         - name: ecr-secret
       containers:
         - name: erp-tenant-service
-          image: 111867605892.dkr.ecr.ap-southeast-2.amazonaws.com/erp/erp-tenant-service:staging
+          image: 462422930003.dkr.ecr.ap-south-1.amazonaws.com/erp/erp-tenant-service:prod
           ports:
             - containerPort: 8082
           env:
             - name: SPRING_CLOUD_VAULT_KV_DEFAULT_CONTEXT
-              value: "staging/erp-tenant-service/app"
+              value: "prod/erp-tenant-service/app"
           envFrom:
             - configMapRef:
                 name: erp-common-config
@@ -238,12 +238,12 @@ spec:
         - name: ecr-secret
       containers:
         - name: erp-employee-service
-          image: 111867605892.dkr.ecr.ap-southeast-2.amazonaws.com/erp/erp-employee-service:staging
+          image: 462422930003.dkr.ecr.ap-south-1.amazonaws.com/erp/erp-employee-service:prod
           ports:
             - containerPort: 8083
           env:
             - name: SPRING_CLOUD_VAULT_KV_DEFAULT_CONTEXT
-              value: "staging/erp-employee-service/app"
+              value: "prod/erp-employee-service/app"
           envFrom:
             - configMapRef:
                 name: erp-common-config
@@ -310,12 +310,12 @@ spec:
         - name: ecr-secret
       containers:
         - name: erp-recruitment-service
-          image: 111867605892.dkr.ecr.ap-southeast-2.amazonaws.com/erp/erp-recruitment-service:staging
+          image: 462422930003.dkr.ecr.ap-south-1.amazonaws.com/erp/erp-recruitment-service:prod
           ports:
             - containerPort: 8084
           env:
             - name: SPRING_CLOUD_VAULT_KV_DEFAULT_CONTEXT
-              value: "staging/erp-recruitment-service/app"
+              value: "prod/erp-recruitment-service/app"
             - name: PLATFORM_SERVICE_URL
               value: "http://erp-platform-service:8025"
           envFrom:
@@ -384,12 +384,12 @@ spec:
         - name: ecr-secret
       containers:
         - name: erp-payment-service
-          image: 111867605892.dkr.ecr.ap-southeast-2.amazonaws.com/erp/erp-payment-service:staging
+          image: 462422930003.dkr.ecr.ap-south-1.amazonaws.com/erp/erp-payment-service:prod
           ports:
             - containerPort: 8085
           env:
             - name: SPRING_CLOUD_VAULT_KV_DEFAULT_CONTEXT
-              value: "staging/erp-payment-service/app"
+              value: "prod/erp-payment-service/app"
           envFrom:
             - configMapRef:
                 name: erp-common-config
@@ -456,12 +456,12 @@ spec:
         - name: ecr-secret
       containers:
         - name: erp-attendance-service
-          image: 111867605892.dkr.ecr.ap-southeast-2.amazonaws.com/erp/erp-attendance-service:staging
+          image: 462422930003.dkr.ecr.ap-south-1.amazonaws.com/erp/erp-attendance-service:prod
           ports:
             - containerPort: 8086
           env:
             - name: SPRING_CLOUD_VAULT_KV_DEFAULT_CONTEXT
-              value: "staging/erp-attendance-service/app"
+              value: "prod/erp-attendance-service/app"
           envFrom:
             - configMapRef:
                 name: erp-common-config
@@ -528,12 +528,12 @@ spec:
         - name: ecr-secret
       containers:
         - name: erp-leave-service
-          image: 111867605892.dkr.ecr.ap-southeast-2.amazonaws.com/erp/erp-leave-service:staging
+          image: 462422930003.dkr.ecr.ap-south-1.amazonaws.com/erp/erp-leave-service:prod
           ports:
             - containerPort: 8087
           env:
             - name: SPRING_CLOUD_VAULT_KV_DEFAULT_CONTEXT
-              value: "staging/erp-leave-service/app"
+              value: "prod/erp-leave-service/app"
           envFrom:
             - configMapRef:
                 name: erp-common-config
@@ -600,12 +600,12 @@ spec:
         - name: ecr-secret
       containers:
         - name: erp-payroll-service
-          image: 111867605892.dkr.ecr.ap-southeast-2.amazonaws.com/erp/erp-payroll-service:staging
+          image: 462422930003.dkr.ecr.ap-south-1.amazonaws.com/erp/erp-payroll-service:prod
           ports:
             - containerPort: 8088
           env:
             - name: SPRING_CLOUD_VAULT_KV_DEFAULT_CONTEXT
-              value: "staging/erp-payroll-service/app"
+              value: "prod/erp-payroll-service/app"
           envFrom:
             - configMapRef:
                 name: erp-common-config
@@ -672,13 +672,13 @@ spec:
         - name: ecr-secret
       containers:
         - name: erp-crm-service
-          image: 111867605892.dkr.ecr.ap-southeast-2.amazonaws.com/erp/erp-crm-service:staging
+          image: 462422930003.dkr.ecr.ap-south-1.amazonaws.com/erp/erp-crm-service:prod
           ports:
             - containerPort: 8089
             - containerPort: 8000
           env:
             - name: SPRING_CLOUD_VAULT_KV_DEFAULT_CONTEXT
-              value: "staging/erp-crm-service/app"
+              value: "prod/erp-crm-service/app"
             - name: KAFKA_BOOTSTRAP_SERVERS
               value: "kafka:9092"
             - name: CRM_S3_BUCKET
@@ -702,9 +702,9 @@ spec:
             - name: EMPLOYEE_SERVICE_URL
               value: "http://erp-api-gateway:8080"
             - name: FRONTEND_URL
-              value: "https://crm.priyash.online"
+              value: "https://crm.corpxcloud.com"
             - name: PLIVO_PUBLIC_BASE_URL
-              value: "https://api.priyash.online"
+              value: "https://api.corpxcloud.com"
             - name: PLIVO_RECORD_CALLS
               value: "true"
             - name: PLIVO_WEBHOOK_VALIDATION_ENABLED
@@ -715,7 +715,7 @@ spec:
                   name: erp-common-secrets
                   key: WHATSAPP_TOKEN_ENCRYPTION_KEY
             - name: WHATSAPP_PUBLIC_BASE_URL
-              value: "https://api.priyash.online"
+              value: "https://api.corpxcloud.com"
             - name: WHATSAPP_WEBHOOK_VALIDATION_ENABLED
               value: "true"
             - name: MSG91_WHATSAPP_BASE_URL
@@ -798,12 +798,12 @@ spec:
         - name: ecr-secret
       containers:
         - name: erp-platform-service
-          image: 111867605892.dkr.ecr.ap-southeast-2.amazonaws.com/erp/erp-platform-service:staging
+          image: 462422930003.dkr.ecr.ap-south-1.amazonaws.com/erp/erp-platform-service:prod
           ports:
             - containerPort: 8025
           env:
             - name: ENV
-              value: "staging"
+              value: "prod"
           envFrom:
             - configMapRef:
                 name: erp-common-config
@@ -829,4 +829,5 @@ spec:
   ports:
     - port: 8025
       targetPort: 8025
+
 

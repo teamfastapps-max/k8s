@@ -1,4 +1,4 @@
-apiVersion: apps/v1
+﻿apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: erp-ims
@@ -22,14 +22,14 @@ spec:
         - name: ecr-secret
       containers:
         - name: erp-ims
-          image: 111867605892.dkr.ecr.ap-southeast-2.amazonaws.com/erp/erp-ims:staging
+          image: 462422930003.dkr.ecr.ap-south-1.amazonaws.com/erp/erp-ims:prod
           ports:
             - containerPort: 8080
           env:
             - name: ASPNETCORE_ENVIRONMENT
-              value: "Staging"
+              value: "prod"
             - name: ConnectionStrings__DefaultConnection
-              value: "Data Source=16.179.65.79,1433;Initial Catalog=IMS;Persist Security Info=True;User ID=sa;Password=mS9_mQ2!vK7_zL4#wA8*bN1%eR5@tY3x;Pooling=False;MultipleActiveResultSets=False;Encrypt=False;TrustServerCertificate=True"
+              value: "Data Source=13.201.41.56,1433;Initial Catalog=IMS;Persist Security Info=True;User ID=sa;Password=mS9_mQ2!vK7_zL4#wA8*bN1%eR5@tY3x;Pooling=False;MultipleActiveResultSets=False;Encrypt=False;TrustServerCertificate=True"
           resources:
             requests:
               memory: "256Mi"
@@ -50,3 +50,4 @@ spec:
   ports:
     - port: 8080
       targetPort: 8080
+
